@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartyCaps - Login</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --text: #0f172a;
+            --surface: #ffffff;
+            --shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius-xl: 16px;
+        }
+
+        body {
+            font-family: sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text);
+        }
+
+        .login-container {
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+        }
+
+        h1 {
+            color: var(--primary-dark);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .role-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .role-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .role-card:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .role-card .icon {
+            font-size: 2.5rem;
+        }
+
+        .role-card .text h2 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .role-card .text p {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1>Welcome to SmartyCaps Enhanced</h1>
+        <div class="role-cards">
+            <a href="student-login.html" class="role-card student-login">
+                <div class="icon">🧑‍🎓</div>
+                <div class="text">
+                    <h2>Student Login</h2>
+                    <p>Access your personalized learning path</p>
+                </div>
+                <span>&rarr;</span>
+            </a>
+            <a href="parent-login.html" class="role-card parent-login" style="background: #10b981;">
+                <div class="icon">👨‍👩‍👧</div>
+                <div class="text">
+                    <h2>Parent Login</h2>
+                    <p>Track your child's progress and support</p>
+                </div>
+                <span>&rarr;</span>
+            </a>
+            <a href="teacher-login.html" class="role-card teacher-login" style="background: #f59e0b;">
+                <div class="icon">👩‍🏫</div>
+                <div class="text">
+                    <h2>Teacher Login</h2>
+                    <p>Manage classes and view student performance</p>
+                </div>
+                <span>&rarr;</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

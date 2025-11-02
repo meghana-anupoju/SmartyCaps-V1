@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Login</title>
+    <style>
+        /* Shared Styles */
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --text: #0f172a;
+            --surface: #ffffff;
+            --shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius: 8px;
+            --radius-xl: 16px;
+            --success: #10b981; /* New highlight color */
+        }
+        body {
+            font-family: sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text);
+        }
+        .login-box {
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            max-width: 400px;
+            width: 100%;
+        }
+        h2 {
+            color: var(--success); /* Using success color for parent theme */
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius);
+            font-size: 1rem;
+        }
+        .btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--success); /* Using success color for button */
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background 0.2s ease;
+        }
+        .btn:hover {
+            background: #0d946a; /* Darker green */
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>👨‍👩‍👧 Parent Login</h2>
+        <form id="parent-login-form">
+            <div class="form-group">
+                <label for="parent-email" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email/ID</label>
+                <input type="email" id="parent-email" class="form-control" required value="parent@example.com">
+            </div>
+            <div class="form-group">
+                <label for="parent-password" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Password</label>
+                <input type="password" id="parent-password" class="form-control" required value="password">
+            </div>
+            <button type="submit" class="btn">Track Child's Progress</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('parent-login-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            // Simulate successful login and redirect to the Parent Dashboard
+            console.log('Parent attempting login...');
+            window.location.href = 'parent-dashboard.html';
+        });
+    </script>
+</body>
+</html>

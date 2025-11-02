@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Dashboard - Priya's Progress</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --success: #10b981;
+            --text: #0f172a;
+            --surface: #ffffff;
+            --shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --radius-xl: 16px;
+        }
+        body {
+            font-family: sans-serif;
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            color: var(--text);
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            box-shadow: var(--shadow);
+        }
+        h1 { color: var(--success); margin-bottom: 0.5rem; }
+        h2 { color: var(--primary); margin-top: 2rem; margin-bottom: 1.5rem; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .stat-value { font-size: 2.5rem; font-weight: 700; color: var(--primary); }
+        .stat-label { font-size: 0.9rem; color: #64748b; }
+        .back-btn { margin-top: 2rem; display: inline-block; padding: 0.75rem 1.5rem; background: var(--primary); color: white; text-decoration: none; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👨‍👩‍👧 Parent Dashboard</h1>
+        <p>Viewing Progress for: **Priya** (Grade 9)</p>
+
+        <h2>Key Performance Metrics</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" style="color: var(--success);">92%</div>
+                <div class="stat-label">Overall Quiz Average</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">15</div>
+                <div class="stat-label">Current Day Streak</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">47h 15m</div>
+                <div class="stat-label">Total Study Time</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" style="color: var(--primary);">Mathematics</div>
+                <div class="stat-label">Strongest Subject</div>
+            </div>
+        </div>
+
+        <h2>Subject Breakdown</h2>
+        <p>Detailed performance in each subject module.</p>
+        <a href="index.html" class="back-btn">← Back to Login</a>
+    </div>
+</body>
+</html>

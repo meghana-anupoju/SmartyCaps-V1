@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartyCaps Enhanced - Rural Education Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#21808D">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="SmartyCaps Enhanced">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1> SmartyCaps</h1>
+                <div class="status-indicators">
+                    <span class="offline-indicator" id="offlineIndicator">
+                        <span class="status-dot online"></span> Online
+                    </span>
+                    <span class="sync-indicator" id="syncIndicator">
+                        <span class="sync-icon">🔄</span> <span id="syncTime">2 mins ago</span>
+                    </span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <select id="languageSelector" class="form-control language-selector">
+                    <option value="en">🇬🇧 English</option>
+                    <option value="hi">🇮🇳 हिंदी</option>
+                    <option value="te">🇮🇳 తెలుగు</option>
+                    
+                </select>
+                <div class="mood-tracker" id="moodTracker">
+                    <span id="currentMood">😊</span>
+                    <span class="mood-text" id="moodText">Focused</span>
+                </div>
+                <button class="btn btn--outline btn--sm" onclick="showNotifications()">
+                    🔔 <span id="notificationCount">5</span>
+                </button>
+                <button class="btn btn--outline btn--sm" onclick="showUserMenu()" id="userMenuBtn">
+                    Meghana
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Enhanced Navigation -->
+    <nav class="nav" id="mainNav">
+        <div class="nav-container">
+            <div class="nav-items">
+                <button class="nav-item active" data-section="dashboard">🏠 Dashboard</button>
+                <button class="nav-item" data-section="capsules">📖 Learn</button>
+                <button class="nav-item" data-section="labs">🧪 Labs</button>
+                <button class="nav-item" data-section="coding">💻 Code</button>
+                <button class="nav-item" data-section="exam-prep">📚 Exams</button>
+                <button class="nav-item" data-section="ai-tutor">🤖 AI Tutor</button>
+                <button class="nav-item" data-section="community">👥 Community</button>
+                <button class="nav-item" data-section="wellness">🧠 Wellness</button>
+                <button class="nav-item" data-section="analytics">📊 Progress</button>
+            </div>
+            <button class="nav-toggle" id="navToggle">☰</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Enhanced Dashboard -->
+        <section id="dashboard" class="section active">
+            <div class="welcome-header">
+                <div class="welcome-message">
+                    <h2 id="welcomeGreeting">Good morning, Meghana! 🌅</h2>
+                    <p>Ready for another day of amazing discoveries? Your streak is on fire! 🔥</p>
+                </div>
+                <div class="daily-goals">
+                    <h3>Today's Goals</h3>
+                    <div class="goals-progress">
+                        <div class="goal-item completed">
+                            <span class="goal-icon">✅</span>
+                            <span>Daily Capsule</span>
+                        </div>
+                        <div class="goal-item completed">
+                            <span class="goal-icon">✅</span>
+                            <span>Lab Experiment</span>
+                        </div>
+                        <div class="goal-item pending">
+                            <span class="goal-icon">⏳</span>
+                            <span>Coding Challenge</span>
+                        </div>
+                        <div class="goal-item pending">
+                            <span class="goal-icon">⏳</span>
+                            <span>Exam Practice</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%"></div>
+                    </div>
+                    <span class="progress-text">60% Complete</span>
+                </div>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-card streak">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="studentStreak">15</div>
+                        <div class="stat-label">Day Streak</div>
+                        <div class="stat-trend">+2 from last week</div>
+                    </div>
+                </div>
+                <div class="stat-card points">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="studentPoints">2450</div>
+                        <div class="stat-label">Total Points</div>
+                        <div class="stat-trend">+150 today</div>
+                    </div>
+                </div>
+                <div class="stat-card level">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-content">
+                        <div class="stat-value">Level 12</div>
+                        <div class="stat-label" id="studentLevel">Advanced Learner</div>
+                        <div class="stat-trend">230 to next level</div>
+                    </div>
+                </div>
+                <div class="stat-card lessons">
+                    <div class="stat-icon">📖</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="completedLessons">45</div>
+                        <div class="stat-label">Lessons Done</div>
+                        <div class="stat-trend">3 this week</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-section">
+                    <h3>Recent Achievements</h3>
+                    <div class="achievements-showcase" id="recentAchievements">
+                        <!-- Achievements will be populated by JavaScript -->
+                    </div>
+                    <button class="btn btn--outline" onclick="showSection('wellness')">View All Badges</button>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3>Subject Progress</h3>
+                    <div class="subject-overview">
+                        <div class="subject-item physics">
+                            <div class="subject-header">
+                                <span class="subject-icon">⚛️</span>
+                                <span class="subject-name">Physics</span>
+                                <span class="subject-score">85%</span>
+                            </div>
+                            <div class="subject-progress-bar">
+                                <div class="progress-fill" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="subject-item chemistry">
+                            <div class="subject-header">
+                                <span class="subject-icon">🧪</span>
+                                <span class="subject-name">Chemistry</span>
+                                <span class="subject-score">78%</span>
+                            </div>
+                            <div class="subject-progress-bar">
+                                <div class="progress-fill" style="width: 78%"></div>
+                            </div>
+                        </div>
+                        <div class="subject-item math">
+                            <div class="subject-header">
+                                <span class="subject-icon">📐</span>
+                                <span class="subject-name">Mathematics</span>
+                                <span class="subject-score">92%</span>
+                            </div>
+                            <div class="subject-progress-bar">
+                                <div class="progress-fill" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div class="subject-item biology">
+                            <div class="subject-header">
+                                <span class="subject-icon">🌱</span>
+                                <span class="subject-name">Biology</span>
+                                <span class="subject-score">88%</span>
+                            </div>
+                            <div class="subject-progress-bar">
+                                <div class="progress-fill" style="width: 88%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3>Quick Actions</h3>
+                    <div class="quick-actions">
+                        <button class="action-card" onclick="showSection('capsules')">
+                            <div class="action-icon">📖</div>
+                            <div class="action-text">Today's Lesson</div>
+                        </button>
+                        <button class="action-card" onclick="showSection('labs')">
+                            <div class="action-icon">🧪</div>
+                            <div class="action-text">Virtual Lab</div>
+                        </button>
+                        <button class="action-card" onclick="showSection('coding')">
+                            <div class="action-icon">💻</div>
+                            <div class="action-text">Code Challenge</div>
+                        </button>
+                        <button class="action-card" onclick="showSection('ai-tutor')">
+                            <div class="action-icon">🤖</div>
+                            <div class="action-text">Ask AI Tutor</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3>Community Activity</h3>
+                    <div class="community-feed">
+                        <div class="feed-item">
+                            <div class="feed-avatar">👨‍🎓</div>
+                            <div class="feed-content">
+                                <p><strong>Arjun</strong> completed "Quantum Physics" challenge</p>
+                                <span class="feed-time">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="feed-item">
+                            <div class="feed-avatar">👩‍🎓</div>
+                            <div class="feed-content">
+                                <p><strong>Sakshi</strong> achieved "Chemistry Expert" badge</p>
+                                <span class="feed-time">4 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="feed-item">
+                            <div class="feed-avatar">👨‍🎓</div>
+                            <div class="feed-content">
+                                <p><strong>Raj</strong> started a study group for JEE prep</p>
+                                <span class="feed-time">1 day ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn--outline" onclick="showSection('community')">View Community</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Knowledge Capsules Section -->
+        <section id="capsules" class="section">
+            <div class="section-header">
+                <h2>📖 Daily Knowledge Capsules</h2>
+                <p>Bite-sized STEM lessons designed for effective learning</p>
+            </div>
+
+            <div class="capsule-featured">
+                <div class="featured-capsule">
+                    <div class="capsule-badge today">Today's Special</div>
+                    <h3>Newton's Laws of Motion</h3>
+                    <p>Learn about the three fundamental laws that govern motion in our universe</p>
+                    <div class="capsule-details">
+                        <span class="detail-item">⚛️ Physics</span>
+                        <span class="detail-item">📊 Grade 9</span>
+                        <span class="detail-item">⏱️ 8 mins</span>
+                        <span class="detail-item">🌟 50 points</span>
+                        <span class="detail-item">🇮🇳 Hindi</span>
+                    </div>
+                    <div class="capsule-actions">
+                        <button class="btn btn--primary" onclick="startCapsule(1)">Start Learning</button>
+                        <button class="btn btn--outline" onclick="bookmarkCapsule(1)">📚 Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="capsules-filters">
+                <select class="form-control" id="subjectFilter">
+                    <option value="all">All Subjects</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Biology">Biology</option>
+                </select>
+                <select class="form-control" id="gradeFilter">
+                    <option value="all">All Grades</option>
+                    <option value="9">Grade 9</option>
+                    <option value="10">Grade 10</option>
+                    <option value="11">Grade 11</option>
+                    <option value="12">Grade 12</option>
+                </select>
+                <select class="form-control" id="difficultyFilter">
+                    <option value="all">All Difficulties</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </div>
+
+            <div class="capsules-grid" id="capsulesGrid">
+                <!-- Capsules will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- STEM Labs Section -->
+<section id="labs" class="section">
+  <div class="section-header">
+    <h2>🧪 Interactive STEM Labs</h2>
+    <p>Safe virtual experiments and simulations categorized by field</p>
+  </div>
+
+  <div class="lab-categories-nav">
+    <button class="category-btn" data-category="science" onclick="showLabs('science', this)">🔬 Science</button>
+    <button class="category-btn" data-category="technology" onclick="showLabs('technology', this)">💻 Technology</button>
+    <button class="category-btn" data-category="engineering" onclick="showLabs('engineering', this)">🏗 Engineering</button>
+    <button class="category-btn" data-category="math" onclick="showLabs('math', this)">📐 Mathematics</button>
+  </div>
+
+  <div id="labs-grid" class="labs-grid-dynamic">
+    <p id="labs-placeholder" style="text-align:center; color:#666; font-size:1rem; margin-top:1rem;">Click a category above to explore labs.</p>
+  </div>
+</section>
+
+<style>
+:root {
+    --primary-color: #21808D;
+    --primary-light: #34A0A4;
+    --text-color: #333;
+    --shadow-subtle: 0 4px 12px rgba(0,0,0,0.1);
+    --shadow-hover: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.lab-categories-nav {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.category-btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    background-color: white;
+    color: var(--primary-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 600;
+}
+
+.category-btn.active,
+.category-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(33, 128, 141, 0.4);
+}
+
+.labs-grid-dynamic {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.lab-card {
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-subtle);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.lab-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.lab-card h4 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+    font-size: 1.25rem;
+}
+
+.lab-icon-wrapper {
+    width: 50px;
+    height: 50px;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    background-color: var(--primary-light);
+    color: white;
+}
+
+.lab-tags {
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    min-height: 2.5rem;
+}
+
+.lab-tags span {
+    background-color: #e6f3f4;
+    color: var(--primary-color);
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+    font-weight: 500;
+}
+
+.lab-btn-launch {
+    flex-grow: 1;
+    margin-top: auto;
+    padding: 0.6rem;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.lab-btn-launch:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+</style>
+
+<script>
+const labsData = {
+  science: [
+    { name: "Virtual Chemistry Lab", icon: "🧪", tags: ["Acid-Base", "Crystallization", "Titration"], link: "https://www.cloudskillsboost.google/" },
+    { name: "Physics Simulation Center", icon: "⚛️", tags: ["Pendulum", "Circuits", "Waves"], link: "https://www.cloudskillsboost.google/" },
+    { name: "Biology Microscopy Lab", icon: "🌱", tags: ["Cell Structure", "Plant Tissues", "Microorganisms"], link: "https://www.cloudskillsboost.google/" }
+  ],
+  technology: [
+    { name: "Python Coding Environment", icon: "💻", tags: ["Python", "AI/ML Basics", "Data Structures"], link: "https://www.cloudskillsboost.google/" },
+    { name: "Virtual Robotics Workshop", icon: "🤖", tags: ["Mechanics", "Control Systems", "Automation"], link: "https://www.cloudskillsboost.google/" }
+  ],
+  engineering: [
+    { name: "Applied Thermodynamics Lab", icon: "⚙️", tags: ["Machines", "Thermodynamics", "Fluid Mechanics"], link: "https://www.cloudskillsboost.google/" },
+    { name: "Digital Electronics Lab", icon: "🔌", tags: ["Circuits", "Electronics", "Power Systems"], link: "https://www.cloudskillsboost.google/" }
+  ],
+  math: [
+    { name: "Interactive Mathematics Lab", icon: "📐", tags: ["Algebra", "Calculus", "Statistics", "Geometry"], link: "https://www.cloudskillsboost.google/" }
+  ]
+};
+
+function showLabs(category, clickedButton) {
+  const labsGrid = document.getElementById("labs-grid");
+  labsGrid.innerHTML = ""; // Clear previous labs
+
+  // Update active button
+  document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+  if (clickedButton) clickedButton.classList.add('active');
+
+  labsData[category].forEach(lab => {
+    const labCard = document.createElement("div");
+    labCard.classList.add("lab-card");
+    labCard.innerHTML = `
+      <div class="lab-icon-wrapper">${lab.icon}</div>
+      <h4>${lab.name}</h4>
+      <p style="font-size: 0.9rem; color: #666; margin-bottom: 0.5rem;">Key Focus Areas:</p>
+      <div class="lab-tags">${lab.tags.map(tag => `<span>${tag}</span>`).join("")}</div>
+      <button class="lab-btn-launch" onclick="window.open('${lab.link}', '_blank')">Enter Lab</button>
+    `;
+    labsGrid.appendChild(labCard);
+  });
+}
+
+// No labs shown initially; user must click a category
+</script>
+
+        <!-- Coding Section -->
+        <section id="coding" class="section">
+            <div class="section-header">
+                <h2>💻 Coding Academy</h2>
+                <p>Master programming through progressive challenges</p>
+            </div>
+
+            <div class="coding-dashboard">
+                <div class="coding-stats">
+                    <div class="coding-stat">
+                        <div class="stat-icon">⚔️</div>
+                        <div class="stat-info">
+                            <div class="stat-number">15</div>
+                            <div class="stat-label">Challenges Solved</div>
+                        </div>
+                    </div>
+                    <div class="coding-stat">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-info">
+                            <div class="stat-number">1250</div>
+                            <div class="stat-label">Coding Points</div>
+                        </div>
+                    </div>
+                    <div class="coding-stat">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-info">
+                            <div class="stat-number">7</div>
+                            <div class="stat-label">Day Streak</div>
+                        </div>
+                    </div>
+                    <div class="coding-stat">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-info">
+                            <div class="stat-number">85%</div>
+                            <div class="stat-label">Success Rate</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="learning-path">
+                    <h3>Your Learning Path</h3>
+                    <div class="path-progress">
+                        <div class="path-step completed">
+                            <div class="step-icon">✅</div>
+                            <div class="step-content">
+                                <h4>Python Basics</h4>
+                                <p>Variables, data types, input/output</p>
+                            </div>
+                        </div>
+                        <div class="path-step completed">
+                            <div class="step-icon">✅</div>
+                            <div class="step-content">
+                                <h4>Control Flow</h4>
+                                <p>If statements, loops, conditions</p>
+                            </div>
+                        </div>
+                        <div class="path-step current">
+                            <div class="step-icon">🎯</div>
+                            <div class="step-content">
+                                <h4>Functions & Modules</h4>
+                                <p>Creating reusable code blocks</p>
+                            </div>
+                        </div>
+                        <div class="path-step upcoming">
+                            <div class="step-icon">⏳</div>
+                            <div class="step-content">
+                                <h4>Data Structures</h4>
+                                <p>Lists, dictionaries, sets</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="challenges-section">
+                <div class="challenges-filters">
+                    <select class="form-control" id="languageFilter">
+                        <option value="all">All Languages</option>
+                        <option value="python">Python</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="java">Java</option>
+                    </select>
+                    <select class="form-control" id="challengeDifficultyFilter">
+                        <option value="all">All Difficulties</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+
+                <div class="challenges-grid" id="challengesGrid">
+                    <!-- Challenges will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Enhanced Code Editor -->
+            <div id="codeEditor" class="code-editor hidden">
+                <div class="editor-header">
+                    <div class="editor-title">
+                        <h3 id="challengeTitle">Code Challenge</h3>
+                        <div class="challenge-meta">
+                            <span class="difficulty-badge" id="difficultyBadge">Beginner</span>
+                            <span class="points-badge" id="pointsBadge">25 Points</span>
+                        </div>
+                    </div>
+                    <div class="editor-controls">
+                        <select id="languageSelect" class="form-control">
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="java">Java</option>
+                        </select>
+                        <button class="btn btn--outline" onclick="resetCode()">🔄 Reset</button>
+                        <button class="btn btn--outline" onclick="closeEditor()">❌ Close</button>
+                    </div>
+                </div>
+                <div class="editor-layout">
+                    <div class="editor-left">
+                        <div class="problem-section">
+                            <h4>Problem Description</h4>
+                            <div class="problem-content" id="problemDescription">
+                                Write your first program that displays 'Hello, World!'
+                            </div>
+                            <div class="examples-section">
+                                <h4>Examples</h4>
+                                <div class="example">
+                                    <div class="example-input">Input: No input required</div>
+                                    <div class="example-output">Output: Hello, World!</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="editor-workspace">
+                            <div class="code-editor-area">
+                                <textarea id="codeInput" class="code-textarea" placeholder="# Write your code here..."></textarea>
+                            </div>
+                            <div class="editor-actions">
+                                <button class="btn btn--secondary" onclick="runCode()">▶️ Run Code</button>
+                                <button class="btn btn--primary" onclick="submitCode()">✅ Submit Solution</button>
+                                <button class="btn btn--outline" onclick="getHint()">💡 Get Hint</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="editor-right">
+                        <div class="output-section">
+                            <h4>Output</h4>
+                            <div id="codeOutput" class="code-output">Click "Run Code" to see output</div>
+                        </div>
+                        <div class="hints-section">
+                            <h4>Hints 💡</h4>
+                            <div class="hints" id="hintsContainer">
+                                <p>• Use the print() function to display text</p>
+                                <p>• Don't forget quotes around your text</p>
+                                <p>• Keep it simple for your first program!</p>
+                            </div>
+                        </div>
+                        <div class="test-cases-section">
+                            <h4>Test Cases</h4>
+                            <div class="test-cases" id="testCases">
+                                <div class="test-case pending">
+                                    <span class="test-status">⏳</span>
+                                    <span class="test-name">Basic Output Test</span>
+                                </div>
+                                <div class="test-case pending">
+                                    <span class="test-status">⏳</span>
+                                    <span class="test-name">Format Check</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exam Preparation -->
+        <section id="exam-prep" class="section">
+            <div class="section-header">
+                <h2>📚 Competitive Exam Center</h2>
+                <p>JEE & NEET preparation with personalized analytics</p>
+            </div>
+
+            <div class="exam-overview">
+                <div class="exam-stats">
+                    <div class="exam-stat">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <div class="stat-value">450</div>
+                            <div class="stat-label">Questions Solved</div>
+                            <div class="stat-trend">+25 this week</div>
+                        </div>
+                    </div>
+                    <div class="exam-stat">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <div class="stat-value">78%</div>
+                            <div class="stat-label">Accuracy Rate</div>
+                            <div class="stat-trend">+5% improvement</div>
+                        </div>
+                    </div>
+                    <div class="exam-stat">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-content">
+                            <div class="stat-value">2:30</div>
+                            <div class="stat-label">Avg. Time</div>
+                            <div class="stat-trend">-15s faster</div>
+                        </div>
+                    </div>
+                    <div class="exam-stat">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <div class="stat-value">AIR 1250</div>
+                            <div class="stat-label">Mock Rank</div>
+                            <div class="stat-trend">+200 rank up</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exam-selector">
+                    <div class="exam-card jee active" onclick="selectExam('jee')">
+                        <div class="exam-icon">🎯</div>
+                        <h3>JEE Preparation</h3>
+                        <p>Joint Entrance Exam for Engineering</p>
+                        <div class="exam-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                            <span>65% Syllabus Covered</span>
+                        </div>
+                    </div>
+                    <div class="exam-card neet" onclick="selectExam('neet')">
+                        <div class="exam-icon">🩺</div>
+                        <h3>NEET Preparation</h3>
+                        <p>Medical Entrance Examination</p>
+                        <div class="exam-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 72%"></div>
+                            </div>
+                            <span>72% Syllabus Covered</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-modes">
+                <div class="mode-card" onclick="startQuickPractice()">
+                    <div class="mode-icon">⚡</div>
+                    <h3>Quick Practice</h3>
+                    <p>10 questions, mixed difficulty</p>
+                    <span class="mode-time">15 minutes</span>
+                </div>
+                <div class="mode-card" onclick="startFullTest()">
+                    <div class="mode-icon">📝</div>
+                    <h3>Full Mock Test</h3>
+                    <p>Complete exam simulation</p>
+                    <span class="mode-time">3 hours</span>
+                </div>
+                <div class="mode-card" onclick="startTopicPractice()">
+                    <div class="mode-icon">🎯</div>
+                    <h3>Topic Practice</h3>
+                    <p>Focus on specific subjects</p>
+                    <span class="mode-time">30 minutes</span>
+                </div>
+                <div class="mode-card" onclick="startWeakAreas()">
+                    <div class="mode-icon">🔍</div>
+                    <h3>Weak Areas</h3>
+                    <p>AI-identified improvement areas</p>
+                    <span class="mode-time">Variable</span>
+                </div>
+            </div>
+
+            <!-- Practice Test Interface -->
+            <div id="practiceInterface" class="practice-interface hidden">
+                <div class="test-header">
+                    <div class="test-info">
+                        <span id="questionCounter">Question 1 of 10</span>
+                        <span id="testType">Quick Practice - Physics</span>
+                    </div>
+                    <div class="test-timer">
+                        <span id="timeRemaining">⏱️ 14:59</span>
+                    </div>
+                    <div class="test-actions">
+                        <button class="btn btn--outline btn--sm" onclick="pauseTest()">⏸️ Pause</button>
+                        <button class="btn btn--outline btn--sm" onclick="endTest()">🏁 End Test</button>
+                    </div>
+                </div>
+
+                <div class="question-interface">
+                    <div class="question-content">
+                        <div class="question-text" id="questionText">
+                            A ball is thrown vertically upward with an initial velocity of 20 m/s. What is the maximum height reached?
+                        </div>
+                        <div class="options-container" id="optionsContainer">
+                            <button class="option-btn" data-option="0">A) 15 m</button>
+                            <button class="option-btn" data-option="1">B) 20 m</button>
+                            <button class="option-btn" data-option="2">C) 25 m</button>
+                            <button class="option-btn" data-option="3">D) 30 m</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-sidebar">
+                        <div class="question-navigator">
+                            <h4>Question Navigator</h4>
+                            <div class="navigator-grid" id="questionNavigator">
+                                <!-- Question numbers will be populated by JavaScript -->
+                            </div>
+                            <div class="navigator-legend">
+                                <span><div class="legend-item answered"></div> Answered</span>
+                                <span><div class="legend-item marked"></div> Marked</span>
+                                <span><div class="legend-item current"></div> Current</span>
+                            </div>
+                        </div>
+
+                        <div class="question-actions">
+                            <button class="btn btn--outline" onclick="markForReview()">🔖 Mark & Review</button>
+                            <button class="btn btn--secondary" onclick="clearResponse()">🗑️ Clear</button>
+                            <button class="btn btn--outline" onclick="previousQuestion()">⬅️ Previous</button>
+                            <button class="btn btn--primary" onclick="nextQuestion()">Next ➡️</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Tutor -->
+        <section id="ai-tutor" class="section">
+    <div class="header-icon">🤖</div>
+    <h2 class="header-title">AI Study Buddy</h2>
+    <p class="header-subtitle">Your 24/7 personalized learning companion with voice support</p>
+</div>
+
+<div class="study-buddy-container">
+    <div class="study-controls">
+        <div class="api-status disconnected" id="apiStatus">
+            <span>●</span>
+            <span>Ready to Connect - Click to Start</span>
+        </div>
+
+        <div class="control-group" id="connectGroup">
+            <h3>🚀 Connect to Study Buddy</h3>
+            <button class="btn" id="connectBtn" style="width: 100%;">
+                Connect to Study Bot
+            </button>
+        </div>
+
+        <div class="control-group">
+            <h3>🤖 AI Model</h3>
+            <select class="model-select" id="modelSelect">
+                <option value="Meta-Llama-3.1-8B-Instruct">Llama 3.1 8B (Fast)</option>
+                <option value="Meta-Llama-3.1-70B-Instruct">Llama 3.1 70B (Balanced)</option>
+                <option value="Meta-Llama-3.1-405B-Instruct">Llama 3.1 405B (Best)</option>
+                <option value="Qwen2.5-72B-Instruct">Qwen 2.5 72B</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <h3>📚 Study Subject</h3>
+            <input type="text" class="subject-input" id="studySubject" placeholder="e.g., Mathematics, Physics, History..." />
+        </div>
+
+        <div class="control-group">
+            <h3>🎯 Study Mode</h3>
+            <div class="study-modes">
+                <button class="mode-btn active" data-mode="tutor">
+                    <strong>📖 Tutor Mode</strong><br>
+                    Get explanations and step-by-step guidance
+                </button>
+                <button class="mode-btn" data-mode="quiz">
+                    <strong>❓ Quiz Mode</strong><br>
+                    Test your knowledge with questions
+                </button>
+                <button class="mode-btn" data-mode="homework">
+                    <strong>✏️ Homework Help</strong><br>
+                    Get help with assignments and problems
+                </button>
+                <button class="mode-btn" data-mode="concept">
+                    <strong>💡 Concept Builder</strong><br>
+                    Learn fundamental concepts from scratch
+                </button>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <button class="btn btn-secondary" id="clearChatBtn" style="width: 100%;">
+                🗑️ Clear Chat
+            </button>
+        </div>
+    </div>
+
+    <div class="chat-interface">
+        <div class="chat-header">
+            <span>🤖</span>
+            <span>Study Buddy</span>
+            <div style="margin-left: auto; font-size: 0.875rem;" id="currentMode">Tutor Mode</div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="welcome-message">
+                👋 Welcome! I'm your Study Buddy. Click "Connect to Study Bot" to start your personalized learning journey!<br>
+                <small style="margin-top: 0.5rem; display: block;">💬 Type or 🎤 speak your questions!</small>
+            </div>
+        </div>
+
+        <div class="voice-status" id="voiceStatus">
+            🎤 Listening... Click the microphone again to stop
+        </div>
+
+        <div class="typing-indicator" id="typingIndicator">
+            AI is thinking<span class="loading-dots"></span>
+        </div>
+
+        <div class="chat-input">
+            <div class="input-container">
+                <textarea class="input-field" id="messageInput" placeholder="Ask me anything about your studies or click 🎤 to speak..." rows="1"></textarea>
+                <button class="voice-btn" id="voiceBtn" title="Click to speak">
+                    🎤
+                </button>
+            </div>
+            <button class="btn" id="sendBtn" disabled>
+                <span>Send</span>
+            </button>
+        </div>
+    </div>
+</div>
+        </section>
+
+        <!-- Community Section -->
+        <section id="community" class="section">
+            <div class="section-header">
+                <h2>👥 Learning Community</h2>
+                <p>Connect, collaborate, and learn together</p>
+            </div>
+
+            <div class="community-dashboard">
+                <div class="community-stats">
+                    <div class="community-stat">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-content">
+                            <div class="stat-value">1,256</div>
+                            <div class="stat-label">Active Members</div>
+                        </div>
+                    </div>
+                    <div class="community-stat">
+                        <div class="stat-icon">💬</div>
+                        <div class="stat-content">
+                            <div class="stat-value">45</div>
+                            <div class="stat-label">Study Groups</div>
+                        </div>
+                    </div>
+                    <div class="community-stat">
+                        <div class="stat-icon">🤝</div>
+                        <div class="stat-content">
+                            <div class="stat-value">230</div>
+                            <div class="stat-label">Peer Helps</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="community-navigation">
+                    <button class="community-nav-btn active" onclick="showCommunitySection('groups')">Study Groups</button>
+                    <button class="community-nav-btn" onclick="showCommunitySection('discussions')">Discussions</button>
+                    <button class="community-nav-btn" onclick="showCommunitySection('leaderboard')">Leaderboard</button>
+                    <button class="community-nav-btn" onclick="showCommunitySection('events')">Events</button>
+                </div>
+            </div>
+
+            <!-- Study Groups -->
+            <div id="community-groups" class="community-content active">
+                <div class="groups-header">
+                    <h3>Study Groups</h3>
+                    <button class="btn btn--primary" onclick="createStudyGroup()">➕ Create Group</button>
+                </div>
+
+                <div class="groups-grid">
+                    <div class="group-card featured">
+                        <div class="group-header">
+                            <div class="group-icon">🎯</div>
+                            <div class="group-badge">Your Group</div>
+                        </div>
+                        <h4>JEE Aspirants 2026</h4>
+                        <p>Physics, Chemistry, and Mathematics preparation for JEE Main & Advanced</p>
+                        <div class="group-stats">
+                            <span>👥 45 members</span>
+                            <span>💬 12 active today</span>
+                            <span>📚 Physics focus</span>
+                        </div>
+                        <div class="group-actions">
+                            <button class="btn btn--primary" onclick="joinGroup('jee-2026')">💬 Open Chat</button>
+                            <button class="btn btn--outline" onclick="viewGroup('jee-2026')">👁️ View</button>
+                        </div>
+                    </div>
+
+                    <div class="group-card">
+                        <div class="group-header">
+                            <div class="group-icon">🌱</div>
+                            <div class="group-badge">Public</div>
+                        </div>
+                        <h4>Biology Enthusiasts</h4>
+                        <p>NEET preparation focused on Botany, Zoology, and Human Biology</p>
+                        <div class="group-stats">
+                            <span>👥 32 members</span>
+                            <span>💬 8 active today</span>
+                            <span>📚 Biology focus</span>
+                        </div>
+                        <div class="group-actions">
+                            <button class="btn btn--primary" onclick="joinGroup('bio-enthusiasts')">➕ Join Group</button>
+                            <button class="btn btn--outline" onclick="viewGroup('bio-enthusiasts')">👁️ View</button>
+                        </div>
+                    </div>
+
+                    <div class="group-card">
+                        <div class="group-header">
+                            <div class="group-icon">💻</div>
+                            <div class="group-badge">Public</div>
+                        </div>
+                        <h4>Coding Club Rural</h4>
+                        <p>Learn programming together - Python, JavaScript, and project development</p>
+                        <div class="group-stats">
+                            <span>👥 28 members</span>
+                            <span>💬 15 active today</span>
+                            <span>📚 Programming focus</span>
+                        </div>
+                        <div class="group-actions">
+                            <button class="btn btn--primary" onclick="joinGroup('coding-club')">➕ Join Group</button>
+                            <button class="btn btn--outline" onclick="viewGroup('coding-club')">👁️ View</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discussions -->
+            <div id="community-discussions" class="community-content">
+                <div class="discussions-header">
+                    <h3>Recent Discussions</h3>
+                    <button class="btn btn--primary" onclick="startDiscussion()">💬 Start Discussion</button>
+                </div>
+
+                <div class="discussions-list">
+                    <div class="discussion-item">
+                        <div class="discussion-avatar">👨‍🎓</div>
+                        <div class="discussion-content">
+                            <div class="discussion-header">
+                                <h4>Help with Organic Chemistry Reactions</h4>
+                                <span class="discussion-time">2 hours ago</span>
+                            </div>
+                            <p>Can someone explain the mechanism of SN1 and SN2 reactions? I'm confused about the differences...</p>
+                            <div class="discussion-stats">
+                                <span>👥 5 replies</span>
+                                <span>👍 12 upvotes</span>
+                                <span>🏷️ Chemistry</span>
+                            </div>
+                        </div>
+                        <button class="btn btn--outline btn--sm" onclick="viewDiscussion(1)">View Thread</button>
+                    </div>
+
+                    <div class="discussion-item">
+                        <div class="discussion-avatar">👩‍🎓</div>
+                        <div class="discussion-content">
+                            <div class="discussion-header">
+                                <h4>JEE Physics Strategy Discussion</h4>
+                                <span class="discussion-time">5 hours ago</span>
+                            </div>
+                            <p>What's the best approach to solve rotational mechanics problems quickly during the exam?</p>
+                            <div class="discussion-stats">
+                                <span>👥 8 replies</span>
+                                <span>👍 18 upvotes</span>
+                                <span>🏷️ Physics</span>
+                            </div>
+                        </div>
+                        <button class="btn btn--outline btn--sm" onclick="viewDiscussion(2)">View Thread</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div id="community-leaderboard" class="community-content">
+                <div class="leaderboard-header">
+                    <h3>Community Leaderboard</h3>
+                    <select class="form-control" id="leaderboardFilter">
+                        <option value="weekly">This Week</option>
+                        <option value="monthly">This Month</option>
+                        <option value="all-time">All Time</option>
+                    </select>
+                </div>
+
+                <div class="leaderboard-list">
+                    <div class="leaderboard-item top-performer">
+                        <div class="rank-badge gold">1</div>
+                        <div class="user-avatar">👨‍🎓</div>
+                        <div class="user-info">
+                            <h4>Arjun Patel</h4>
+                            <p>Gujarat • Grade 11</p>
+                        </div>
+                        <div class="user-stats">
+                            <span>3,680 points</span>
+                            <span>23-day streak</span>
+                        </div>
+                    </div>
+
+                    <div class="leaderboard-item top-performer">
+                        <div class="rank-badge silver">2</div>
+                        <div class="user-avatar">👩‍🎓</div>
+                        <div class="user-info">
+                            <h4>Priya Sharma</h4>
+                            <p>Karnataka • Grade 9</p>
+                        </div>
+                        <div class="user-stats">
+                            <span>2,450 points</span>
+                            <span>15-day streak</span>
+                        </div>
+                    </div>
+
+                    <div class="leaderboard-item">
+                        <div class="rank-badge">3</div>
+                        <div class="user-avatar">👨‍🎓</div>
+                        <div class="user-info">
+                            <h4>Rajesh Kumar</h4>
+                            <p>Uttar Pradesh • Grade 12</p>
+                        </div>
+                        <div class="user-stats">
+                            <span>2,180 points</span>
+                            <span>12-day streak</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wellness & Emotion Tracking -->
+        <section id="wellness" class="section">
+            <div class="section-header">
+                <h2>🧠 Mindful Saathi - Wellness Center</h2>
+                <p>Track your emotional wellness and optimize your learning journey</p>
+            </div>
+
+            <div class="wellness-dashboard">
+                <div class="current-mood-section">
+                    <div class="mood-check-in">
+                        <h3>How are you feeling today?</h3>
+                        <div class="mood-selector">
+                            <button class="mood-btn" data-mood="happy" onclick="setMood('happy')">😊<br>Happy</button>
+                            <button class="mood-btn" data-mood="excited" onclick="setMood('excited')">🤩<br>Excited</button>
+                            <button class="mood-btn active" data-mood="focused" onclick="setMood('focused')">😌<br>Focused</button>
+                            <button class="mood-btn" data-mood="calm" onclick="setMood('calm')">😊<br>Calm</button>
+                            <button class="mood-btn" data-mood="frustrated" onclick="setMood('frustrated')">😤<br>Frustrated</button>
+                            <button class="mood-btn" data-mood="confused" onclick="setMood('confused')">😕<br>Confused</button>
+                            <button class="mood-btn" data-mood="tired" onclick="setMood('tired')">😴<br>Tired</button>
+                            <button class="mood-btn" data-mood="motivated" onclick="setMood('motivated')">💪<br>Motivated</button>
+                        </div>
+                        <button class="btn btn--primary" onclick="saveMoodEntry()">Update Mood</button>
+                    </div>
+
+                    <div class="wellness-stats">
+                        <div class="wellness-stat">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-content">
+                                <div class="stat-value">7 days</div>
+                                <div class="stat-label">Mood Tracking</div>
+                            </div>
+                        </div>
+                        <div class="wellness-stat">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-content">
+                                <div class="stat-value">85%</div>
+                                <div class="stat-label">Positive Days</div>
+                            </div>
+                        </div>
+                        <div class="wellness-stat">
+                            <div class="stat-icon">⏰</div>
+                            <div class="stat-content">
+                                <div class="stat-value">2.5h</div>
+                                <div class="stat-label">Daily Study Time</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wellness-insights">
+                    <div class="mood-history">
+                        <h3>Mood Trends</h3>
+                        <div class="mood-timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-date">Today</div>
+                                <div class="timeline-mood focused">😌 Focused</div>
+                                <div class="timeline-note">Great learning session in Physics</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">Yesterday</div>
+                                <div class="timeline-mood happy">😊 Happy</div>
+                                <div class="timeline-note">Completed coding challenge</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">2 days ago</div>
+                                <div class="timeline-mood motivated">💪 Motivated</div>
+                                <div class="timeline-note">Started new chemistry module</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wellness-recommendations">
+                        <h3>Wellness Recommendations</h3>
+                        <div class="recommendations-list">
+                            <div class="recommendation-item">
+                                <div class="recommendation-icon">💡</div>
+                                <div class="recommendation-content">
+                                    <h4>Optimize Study Schedule</h4>
+                                    <p>You perform best in morning sessions. Consider scheduling complex topics like Physics between 9-11 AM.</p>
+                                </div>
+                            </div>
+                            <div class="recommendation-item">
+                                <div class="recommendation-icon">🌟</div>
+                                <div class="recommendation-content">
+                                    <h4>Take Regular Breaks</h4>
+                                    <p>Studies show 25-minute focused sessions with 5-minute breaks improve retention by 23%.</p>
+                                </div>
+                            </div>
+                            <div class="recommendation-item">
+                                <div class="recommendation-icon">🧘</div>
+                                <div class="recommendation-content">
+                                    <h4>Mindfulness Exercise</h4>
+                                    <p>Try 5 minutes of deep breathing when feeling overwhelmed. It helps reset your focus.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievements-gallery">
+                    <h3>Your Achievement Gallery</h3>
+                    <div class="badges-showcase" id="badgesShowcase">
+                        <!-- Badges will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics & Progress -->
+        <section id="analytics" class="section">
+            <div class="section-header">
+                <h2>📊 Progress Analytics</h2>
+                <p>Detailed insights into your learning journey</p>
+            </div>
+
+            <div class="analytics-dashboard">
+                <div class="analytics-overview">
+                    <div class="overview-card">
+                        <div class="card-icon">📈</div>
+                        <div class="card-content">
+                            <h3>Overall Progress</h3>
+                            <div class="progress-circle" data-progress="78">
+                                <div class="circle-fill"></div>
+                                <span class="circle-text">78%</span>
+                            </div>
+                            <p>Great improvement this month!</p>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="card-icon">🎯</div>
+                        <div class="card-content">
+                            <h3>Weekly Goals</h3>
+                            <div class="goals-list">
+                                <div class="goal completed">✅ Complete 5 lessons</div>
+                                <div class="goal completed">✅ 3 lab experiments</div>
+                                <div class="goal pending">⏳ 2 coding challenges</div>
+                                <div class="goal pending">⏳ 1 mock test</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="card-icon">⏱️</div>
+                        <div class="card-content">
+                            <h3>Study Time This Week</h3>
+                            <div class="time-breakdown">
+                                <div class="time-item">
+                                    <span class="time-subject">Physics</span>
+                                    <span class="time-duration">4.5h</span>
+                                </div>
+                                <div class="time-item">
+                                    <span class="time-subject">Chemistry</span>
+                                    <span class="time-duration">3.2h</span>
+                                </div>
+                                <div class="time-item">
+                                    <span class="time-subject">Math</span>
+                                    <span class="time-duration">5.1h</span>
+                                </div>
+                                <div class="time-item">
+                                    <span class="time-subject">Biology</span>
+                                    <span class="time-duration">2.8h</span>
+                                </div>
+                            </div>
+                            <p class="total-time">Total: 15.6 hours</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-charts">
+                    <div class="chart-section">
+                        <h3>Performance Trends</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-section">
+                        <h3>Subject-wise Accuracy</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="accuracyChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-section">
+                        <h3>Learning Activity</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="activityChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-section">
+                        <h3>Mood vs Performance Correlation</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="moodChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detailed-analytics">
+                    <div class="strengths-weaknesses">
+                        <div class="analytics-section">
+                            <h3>Strengths 💪</h3>
+                            <div class="strength-list">
+                                <div class="strength-item">
+                                    <div class="strength-subject">📐 Mathematics</div>
+                                    <div class="strength-details">
+                                        <div class="strength-score">92%</div>
+                                        <div class="strength-topics">Algebra, Calculus</div>
+                                    </div>
+                                </div>
+                                <div class="strength-item">
+                                    <div class="strength-subject">🌱 Biology</div>
+                                    <div class="strength-details">
+                                        <div class="strength-score">88%</div>
+                                        <div class="strength-topics">Cell Biology, Genetics</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="analytics-section">
+                            <h3>Areas to Improve 📈</h3>
+                            <div class="improvement-list">
+                                <div class="improvement-item">
+                                    <div class="improvement-subject">🧪 Chemistry</div>
+                                    <div class="improvement-details">
+                                        <div class="improvement-score">65%</div>
+                                        <div class="improvement-topics">Organic Chemistry</div>
+                                        <button class="btn btn--sm btn--outline" onclick="startImprovement('chemistry')">📚 Practice</button>
+                                    </div>
+                                </div>
+                                <div class="improvement-item">
+                                    <div class="improvement-subject">⚛️ Physics</div>
+                                    <div class="improvement-details">
+                                        <div class="improvement-score">72%</div>
+                                        <div class="improvement-topics">Thermodynamics</div>
+                                        <button class="btn btn--sm btn--outline" onclick="startImprovement('physics')">📚 Practice</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="learning-insights">
+                        <h3>AI-Powered Learning Insights</h3>
+                        <div class="insights-list">
+                            <div class="insight-item">
+                                <div class="insight-icon">🧠</div>
+                                <div class="insight-content">
+                                    <h4>Optimal Learning Time</h4>
+                                    <p>Your peak performance is between 9 AM - 11 AM. Consider scheduling challenging topics during this window.</p>
+                                </div>
+                            </div>
+                            <div class="insight-item">
+                                <div class="insight-icon">📊</div>
+                                <div class="insight-content">
+                                    <h4>Study Pattern Analysis</h4>
+                                    <p>You show 23% better retention when you review concepts within 24 hours. Enable smart review reminders?</p>
+                                </div>
+                            </div>
+                            <div class="insight-item">
+                                <div class="insight-icon">🎯</div>
+                                <div class="insight-content">
+                                    <h4>Goal Prediction</h4>
+                                    <p>At current pace, you're on track to complete JEE syllabus by March 2026. Maintain consistency!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Notifications Modal -->
+    <div id="notificationModal" class="modal hidden">
+        <div class="modal-overlay" onclick="closeNotifications()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🔔 Notifications</h3>
+                <button class="modal-close" onclick="closeNotifications()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="notification-item unread">
+                    <div class="notification-icon">🎉</div>
+                    <div class="notification-content">
+                        <h4>Achievement Unlocked!</h4>
+                        <p>You've earned the "Physics Explorer" badge for completing 10 physics lessons</p>
+                        <span class="notification-time">1 hour ago</span>
+                    </div>
+                </div>
+                <div class="notification-item unread">
+                    <div class="notification-icon">👥</div>
+                    <div class="notification-content">
+                        <h4>Study Group Invitation</h4>
+                        <p>Arjun invited you to join "JEE Physics Masters" group</p>
+                        <span class="notification-time">2 hours ago</span>
+                    </div>
+                </div>
+                <div class="notification-item unread">
+                    <div class="notification-content">
+                        <h4>New Content Available</h4>
+                        <p>Fresh coding challenges added to Python Basics track</p>
+                        <span class="notification-time">3 hours ago</span>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <div class="notification-icon">🧠</div>
+                    <div class="notification-content">
+                        <h4>Wellness Check-in</h4>
+                        <p>Remember to update your mood for today's session</p>
+                        <span class="notification-time">1 day ago</span>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <div class="notification-icon">📊</div>
+                    <div class="notification-content">
+                        <h4>Weekly Report Ready</h4>
+                        <p>Your learning analytics report for this week is available</p>
+                        <span class="notification-time">2 days ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Menu Modal -->
+    <div id="userMenuModal" class="modal hidden">
+        <div class="modal-overlay" onclick="closeUserMenu()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>👩‍🎓 Profile Menu</h3>
+                <button class="modal-close" onclick="closeUserMenu()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="user-profile">
+                    <div class="profile-avatar">👩‍🎓</div>
+                    <div class="profile-details">
+                        <h4>Priya Sharma</h4>
+                        <p>Grade 9 • Rampura, Karnataka</p>
+                        <p>Advanced Learner • Level 12</p>
+                    </div>
+                </div>
+                <div class="menu-options">
+                    <button class="menu-option" onclick="editProfile()">
+                        <span class="menu-icon">✏️</span>
+                        <span class="menu-text">Edit Profile</span>
+                    </button>
+                    <button class="menu-option" onclick="viewProgress()">
+                        <span class="menu-icon">📊</span>
+                        <span class="menu-text">View Full Progress</span>
+                    </button>
+                    <button class="menu-option" onclick="showSettings()">
+                        <span class="menu-icon">⚙️</span>
+                        <span class="menu-text">Settings</span>
+                    </button>
+                    <button class="menu-option" onclick="switchUser()">
+                        <span class="menu-icon">🔄</span>
+                        <span class="menu-text">Switch Account</span>
+                    </button>
+                    <button class="menu-option" onclick="shareProgress()">
+                        <span class="menu-icon">📤</span>
+                        <span class="menu-text">Share Progress</span>
+                    </button>
+                    <button class="menu-option" onclick="logout()">
+                        <span class="menu-icon">🚪</span>
+                        <span class="menu-text">Logout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
